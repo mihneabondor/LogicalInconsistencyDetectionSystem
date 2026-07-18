@@ -1,0 +1,106 @@
+[
+  {
+    "id_student": 1,
+    "nume": "Popescu Ion",
+    "an_studiu": 3,
+    "status_academic": "Activ",
+    "medie": 8.50,
+    "_comentariu": "student de control - fara anomalii"
+  },
+  {
+    "id_student": 2,
+    "nume": "Ionescu Maria",
+    "an_studiu": 2,
+    "status_academic": "Activ",
+    "medie": 9.10,
+    "_comentariu": "student de control - are istoric complet in Studenti_Audit"
+  },
+  {
+    "id_student": 3,
+    "nume": "Radu Andrei",
+    "an_studiu": 4,
+    "status_academic": "Exmatriculat",
+    "medie": 6.20,
+    "_comentariu": "CAZ 1 - exmatriculat, are imprumut nereturnat"
+  },
+  {
+    "id_student": 4,
+    "nume": "Dumitrescu Elena",
+    "an_studiu": 4,
+    "status_academic": "Absolvent",
+    "medie": 8.00,
+    "_comentariu": "CAZ 2 - absolventa, are restanta la camin"
+  },
+  {
+    "id_student": 5,
+    "nume": "Constantin Mihai",
+    "an_studiu": 2,
+    "status_academic": "Activ",
+    "medie": 7.50,
+    "_comentariu": "CAZ 3 - cazat fara cerere de cazare aprobata"
+  },
+  {
+    "id_student": 6,
+    "nume": "Iliescu Bogdan",
+    "an_studiu": 3,
+    "status_academic": "Retras",
+    "medie": 6.80,
+    "_comentariu": "CAZ 4 - retras, dar cont de biblioteca ramane activ"
+  },
+  {
+    "id_student": 7,
+    "nume": "Popa George",
+    "an_studiu": 1,
+    "status_academic": "Activ",
+    "medie": 8.20,
+    "_comentariu": "CAZ 5 - unul din cei 3 studenti cazati in camera de 2 persoane"
+  },
+  {
+    "id_student": 8,
+    "nume": "Stanciu Vlad",
+    "an_studiu": 1,
+    "status_academic": "Activ",
+    "medie": 7.90,
+    "_comentariu": "CAZ 5 - al doilea student din camera supraocupata"
+  },
+  {
+    "id_student": 9,
+    "nume": "Nistor Diana",
+    "an_studiu": 1,
+    "status_academic": "Activ",
+    "medie": 8.60,
+    "_comentariu": "CAZ 5 - al treilea student din camera supraocupata (peste capacitate)"
+  },
+  {
+    "id_student": 10,
+    "nume": "Marin Cristian",
+    "an_studiu": 2,
+    "status_academic": "Activ",
+    "medie": 7.30,
+    "_comentariu": "CAZ 6 - activ in anul 2, fara inregistrare de an 1 in Studenti_Audit"
+  },
+  {
+    "id_student": 11,
+    "nume": "Barbu Alexandra",
+    "an_studiu": 3,
+    "status_academic": "Activ",
+    "medie": 8.90,
+    "_comentariu": "CAZ 8 - bursa sociala, dar fara discount la cazare"
+  },
+  {
+    "id_student": 12,
+    "nume": "Toma Paul",
+    "an_studiu": 2,
+    "status_academic": "Activ",
+    "medie": 6.50,
+    "_comentariu": "CAZ 10 - bursa de performanta, dar media sub 7"
+  },
+  {
+    "id_student": 13,
+    "nume": "Vasilescu Ioana",
+    "an_studiu": 3,
+    "status_academic": "Activ",
+    "medie": 8.10,
+    "_comentariu": "CAZ 7 - are o returnare de carte fara imprumut sursa corespunzator"
+  }
+]

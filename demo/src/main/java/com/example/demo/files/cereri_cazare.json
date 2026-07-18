@@ -1,0 +1,7 @@
+[
+  { "id_cerere": 1, "id_student": 1, "status_cerere": "Aprobata" },
+  { "id_cerere": 2, "id_student": 7, "status_cerere": "Aprobata" },
+  { "id_cerere": 3, "id_student": 8, "status_cerere": "Aprobata" },
+  { "id_cerere": 4, "id_student": 9, "status_cerere": "Aprobata" },
+  { "id_cerere": 5, "id_student": 11, "status_cerere": "Aprobata" }
+]

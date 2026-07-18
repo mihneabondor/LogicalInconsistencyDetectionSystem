@@ -1,0 +1,50 @@
+[
+  {
+    "id_cazare": 1,
+    "id_student": 1,
+    "id_camera": 1,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "cazare normala, are cerere aprobata corespunzatoare - fara anomalie"
+  },
+  {
+    "id_cazare": 2,
+    "id_student": 5,
+    "id_camera": 2,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "CAZ 3 - studentul 5 e cazat activ, dar nu exista nicio cerere aprobata in Cereri_cazare"
+  },
+  {
+    "id_cazare": 3,
+    "id_student": 7,
+    "id_camera": 3,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "CAZ 5 - primul din cei 3 studenti alocati in camera 3 (capacitate 2)"
+  },
+  {
+    "id_cazare": 4,
+    "id_student": 8,
+    "id_camera": 3,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "CAZ 5 - al doilea student alocat in camera 3"
+  },
+  {
+    "id_cazare": 5,
+    "id_student": 9,
+    "id_camera": 3,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "CAZ 5 - al treilea student alocat in camera 3, peste capacitatea de 2"
+  },
+  {
+    "id_cazare": 6,
+    "id_student": 11,
+    "id_camera": 1,
+    "discount": 0,
+    "status_cazare": "Activ",
+    "_comentariu": "CAZ 8 - studenta 11 are bursa sociala, dar discount = 0 (nu beneficiaza de reducere)"
+  }
+]

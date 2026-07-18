@@ -9,9 +9,9 @@ import java.util.List;
 @Repository
 public interface StudentAuditRepository extends MongoRepository<StudentAudit, String> {
 
-    List<StudentAudit> findByStudentId(String studentId);
+    List<StudentAudit> findByIdStudent(Integer idStudent);
 
     List<StudentAudit> findByAnAcademic(String anAcademic);
 
-    List<StudentAudit> findByStudentIdAndAnStudiu(String studentId, Integer anStudiu);
+    List<StudentAudit> findByIdStudentAndAnStudiu(Integer idStudent, Integer anStudiu);
 }

@@ -38,11 +38,15 @@ public class BursaService {
         bursaRepository.deleteAll();
     }
 
-    public List<Bursa> findByStudentId(String studentId) {
-        return bursaRepository.findByStudentId(studentId);
+    public List<Bursa> findByIdStudent(Integer idStudent) {
+        return bursaRepository.findByIdStudent(idStudent);
     }
 
-    public List<Bursa> findByTipBursa(Bursa.TipBursa tipBursa) {
+    public List<Bursa> findByTipBursa(String tipBursa) {
         return bursaRepository.findByTipBursa(tipBursa);
+    }
+
+    public List<Bursa> findByIdStudentAndTipBursa(Integer idStudent, String tipBursa) {
+        return bursaRepository.findByIdStudentAndTipBursa(idStudent, tipBursa);
     }
 }

@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Data
 @NoArgsConstructor
@@ -15,18 +16,17 @@ public class Student {
     @Id
     private String id;
 
+    @Field("id_student")
+    private Integer idStudent;
+
     private String nume;
 
-    private Integer anStudiuCurent;
+    @Field("an_studiu")
+    private Integer anStudiu;
 
-    private StatusAcademic statusAcademic;
+    @Field("status_academic")
+    private String statusAcademic;
 
-    private Double medieGenerala;
-
-    public enum StatusAcademic {
-        ACTIV,
-        EXMATRICULAT,
-        RETRAS,
-        ABSOLVENT
-    }
+    @Field("medie")
+    private Double medie;
 }

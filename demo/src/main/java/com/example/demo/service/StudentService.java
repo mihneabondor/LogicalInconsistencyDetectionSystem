@@ -22,6 +22,10 @@ public class StudentService {
         return studentRepository.findById(id);
     }
 
+    public Optional<Student> findByIdStudent(Integer idStudent) {
+        return studentRepository.findByIdStudent(idStudent);
+    }
+
     public Student save(Student student) {
         return studentRepository.save(student);
     }
@@ -38,15 +42,19 @@ public class StudentService {
         studentRepository.deleteAll();
     }
 
-    public List<Student> findByStatusAcademic(Student.StatusAcademic status) {
+    public List<Student> findByStatusAcademic(String status) {
         return studentRepository.findByStatusAcademic(status);
     }
 
-    public List<Student> findByAnStudiuCurent(Integer an) {
-        return studentRepository.findByAnStudiuCurent(an);
+    public List<Student> findByAnStudiu(Integer an) {
+        return studentRepository.findByAnStudiu(an);
     }
 
-    public List<Student> findByMedieGeneralaGreaterThanEqual(Double medie) {
-        return studentRepository.findByMedieGeneralaGreaterThanEqual(medie);
+    public List<Student> findByMedieGreaterThanEqual(Double medie) {
+        return studentRepository.findByMedieGreaterThanEqual(medie);
+    }
+
+    public List<Student> findByMedieLessThan(Double medie) {
+        return studentRepository.findByMedieLessThan(medie);
     }
 }

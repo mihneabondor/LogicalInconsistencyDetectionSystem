@@ -38,15 +38,19 @@ public class ImprumutBibliotecaService {
         imprumutBibliotecaRepository.deleteAll();
     }
 
-    public List<ImprumutBiblioteca> findByStudentId(String studentId) {
-        return imprumutBibliotecaRepository.findByStudentId(studentId);
+    public List<ImprumutBiblioteca> findByIdStudent(Integer idStudent) {
+        return imprumutBibliotecaRepository.findByIdStudent(idStudent);
     }
 
     public List<ImprumutBiblioteca> findActiveLoans() {
-        return imprumutBibliotecaRepository.findByDataReturnareIsNull();
+        return imprumutBibliotecaRepository.findByDataReturIsNull();
     }
 
-    public List<ImprumutBiblioteca> findActiveLoansByStudentId(String studentId) {
-        return imprumutBibliotecaRepository.findByStudentIdAndDataReturnareIsNull(studentId);
+    public List<ImprumutBiblioteca> findActiveLoansByIdStudent(Integer idStudent) {
+        return imprumutBibliotecaRepository.findByIdStudentAndDataReturIsNull(idStudent);
+    }
+
+    public List<ImprumutBiblioteca> findReturnsWithoutLoans() {
+        return imprumutBibliotecaRepository.findByDataImprumutIsNullAndDataReturIsNotNull();
     }
 }

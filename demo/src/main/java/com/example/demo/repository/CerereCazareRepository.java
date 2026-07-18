@@ -9,9 +9,9 @@ import java.util.List;
 @Repository
 public interface CerereCazareRepository extends MongoRepository<CerereCazare, String> {
 
-    List<CerereCazare> findByStudentId(String studentId);
+    List<CerereCazare> findByIdStudent(Integer idStudent);
 
-    List<CerereCazare> findByStatus(CerereCazare.StatusCerere status);
+    List<CerereCazare> findByStatusCerere(String statusCerere);
 
-    List<CerereCazare> findByStudentIdAndStatus(String studentId, CerereCazare.StatusCerere status);
+    List<CerereCazare> findByIdStudentAndStatusCerere(Integer idStudent, String statusCerere);
 }

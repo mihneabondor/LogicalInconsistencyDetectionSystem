@@ -9,9 +9,9 @@ import java.util.List;
 @Repository
 public interface BursaRepository extends MongoRepository<Bursa, String> {
 
-    List<Bursa> findByStudentId(String studentId);
+    List<Bursa> findByIdStudent(Integer idStudent);
 
-    List<Bursa> findByTipBursa(Bursa.TipBursa tipBursa);
+    List<Bursa> findByTipBursa(String tipBursa);
 
-    List<Bursa> findByStudentIdAndTipBursa(String studentId, Bursa.TipBursa tipBursa);
+    List<Bursa> findByIdStudentAndTipBursa(Integer idStudent, String tipBursa);
 }

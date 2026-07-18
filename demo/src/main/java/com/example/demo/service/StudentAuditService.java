@@ -38,11 +38,15 @@ public class StudentAuditService {
         studentAuditRepository.deleteAll();
     }
 
-    public List<StudentAudit> findByStudentId(String studentId) {
-        return studentAuditRepository.findByStudentId(studentId);
+    public List<StudentAudit> findByIdStudent(Integer idStudent) {
+        return studentAuditRepository.findByIdStudent(idStudent);
     }
 
     public List<StudentAudit> findByAnAcademic(String anAcademic) {
         return studentAuditRepository.findByAnAcademic(anAcademic);
+    }
+
+    public List<StudentAudit> findByIdStudentAndAnStudiu(Integer idStudent, Integer anStudiu) {
+        return studentAuditRepository.findByIdStudentAndAnStudiu(idStudent, anStudiu);
     }
 }

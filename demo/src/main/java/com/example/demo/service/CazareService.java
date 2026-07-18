@@ -38,19 +38,19 @@ public class CazareService {
         cazareRepository.deleteAll();
     }
 
-    public List<Cazare> findByStudentId(String studentId) {
-        return cazareRepository.findByStudentId(studentId);
+    public List<Cazare> findByIdStudent(Integer idStudent) {
+        return cazareRepository.findByIdStudent(idStudent);
     }
 
-    public List<Cazare> findByCameraId(String cameraId) {
-        return cazareRepository.findByCameraId(cameraId);
+    public List<Cazare> findByIdCamera(Integer idCamera) {
+        return cazareRepository.findByIdCamera(idCamera);
     }
 
-    public List<Cazare> findActiveByCameraId(String cameraId) {
-        return cazareRepository.findByCameraIdAndStatus(cameraId, Cazare.StatusCazare.ACTIV);
+    public List<Cazare> findActiveByIdCamera(Integer idCamera) {
+        return cazareRepository.findByIdCameraAndStatusCazare(idCamera, "Activ");
     }
 
-    public List<Cazare> findActiveByStudentId(String studentId) {
-        return cazareRepository.findByStudentIdAndStatus(studentId, Cazare.StatusCazare.ACTIV);
+    public List<Cazare> findActiveByIdStudent(Integer idStudent) {
+        return cazareRepository.findByIdStudentAndStatusCazare(idStudent, "Activ");
     }
 }

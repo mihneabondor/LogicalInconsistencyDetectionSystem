@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface ContBibliotecaRepository extends MongoRepository<ContBiblioteca, String> {
 
-    Optional<ContBiblioteca> findByStudentId(String studentId);
+    Optional<ContBiblioteca> findByIdStudent(Integer idStudent);
 
-    List<ContBiblioteca> findByStatus(ContBiblioteca.StatusCont status);
+    List<ContBiblioteca> findByStatusCont(String statusCont);
 }

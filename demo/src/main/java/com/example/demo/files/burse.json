@@ -1,0 +1,20 @@
+[
+  {
+    "id_bursa": 1,
+    "id_student": 11,
+    "tip_bursa": "Sociala",
+    "_comentariu": "CAZ 8 - corelat cu cazari.json (id_cazare 6) unde discount = 0"
+  },
+  {
+    "id_bursa": 2,
+    "id_student": 12,
+    "tip_bursa": "Performanta",
+    "_comentariu": "CAZ 10 - corelat cu studenti.json unde id_student 12 are medie 6.50, sub pragul de 7"
+  },
+  {
+    "id_bursa": 3,
+    "id_student": 2,
+    "tip_bursa": "Performanta",
+    "_comentariu": "control - studentul 2 are media 9.10, peste prag - fara anomalie"
+  }
+]

@@ -22,6 +22,10 @@ public class CameraService {
         return cameraRepository.findById(id);
     }
 
+    public Optional<Camera> findByIdCamera(Integer idCamera) {
+        return cameraRepository.findByIdCamera(idCamera);
+    }
+
     public Camera save(Camera camera) {
         return cameraRepository.save(camera);
     }

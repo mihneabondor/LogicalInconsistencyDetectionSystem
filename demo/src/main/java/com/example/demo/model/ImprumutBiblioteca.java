@@ -5,8 +5,9 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -17,11 +18,18 @@ public class ImprumutBiblioteca {
     @Id
     private String id;
 
-    private String studentId;
+    @Field("id_imprumut")
+    private Integer idImprumut;
 
+    @Field("id_student")
+    private Integer idStudent;
+
+    @Field("titlu_carte")
     private String titluCarte;
 
-    private LocalDate dataImprumut;
+    @Field("data_imprumut")
+    private LocalDateTime dataImprumut;
 
-    private LocalDate dataReturnare;
+    @Field("data_retur")
+    private LocalDateTime dataRetur;
 }

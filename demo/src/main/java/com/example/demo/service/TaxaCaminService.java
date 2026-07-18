@@ -38,8 +38,8 @@ public class TaxaCaminService {
         taxaCaminRepository.deleteAll();
     }
 
-    public List<TaxaCamin> findByStudentId(String studentId) {
-        return taxaCaminRepository.findByStudentId(studentId);
+    public List<TaxaCamin> findByIdStudent(Integer idStudent) {
+        return taxaCaminRepository.findByIdStudent(idStudent);
     }
 
     public List<TaxaCamin> findWithDebt() {

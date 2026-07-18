@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Data
 @NoArgsConstructor
@@ -15,12 +16,12 @@ public class Bursa {
     @Id
     private String id;
 
-    private String studentId;
+    @Field("id_bursa")
+    private Integer idBursa;
 
-    private TipBursa tipBursa;
+    @Field("id_student")
+    private Integer idStudent;
 
-    public enum TipBursa {
-        SOCIALA,
-        PERFORMANTA
-    }
+    @Field("tip_bursa")
+    private String tipBursa;
 }

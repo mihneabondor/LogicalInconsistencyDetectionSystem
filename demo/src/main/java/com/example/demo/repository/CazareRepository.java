@@ -9,11 +9,11 @@ import java.util.List;
 @Repository
 public interface CazareRepository extends MongoRepository<Cazare, String> {
 
-    List<Cazare> findByStudentId(String studentId);
+    List<Cazare> findByIdStudent(Integer idStudent);
 
-    List<Cazare> findByCameraId(String cameraId);
+    List<Cazare> findByIdCamera(Integer idCamera);
 
-    List<Cazare> findByCameraIdAndStatus(String cameraId, Cazare.StatusCazare status);
+    List<Cazare> findByIdCameraAndStatusCazare(Integer idCamera, String statusCazare);
 
-    List<Cazare> findByStudentIdAndStatus(String studentId, Cazare.StatusCazare status);
+    List<Cazare> findByIdStudentAndStatusCazare(Integer idStudent, String statusCazare);
 }

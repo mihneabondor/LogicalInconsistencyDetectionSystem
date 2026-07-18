@@ -9,5 +9,7 @@ import java.util.Optional;
 @Repository
 public interface CameraRepository extends MongoRepository<Camera, String> {
 
+    Optional<Camera> findByIdCamera(Integer idCamera);
+
     Optional<Camera> findByNumarCamera(String numarCamera);
 }

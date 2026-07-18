@@ -1,0 +1,42 @@
+[
+  {
+    "id_imprumut": 1,
+    "id_student": 1,
+    "titlu_carte": "Algoritmi Fundamentali",
+    "data_imprumut": "2026-01-05T00:00:00Z",
+    "data_retur": "2026-01-20T00:00:00Z",
+    "_comentariu": "imprumut normal, returnat la timp - fara anomalie"
+  },
+  {
+    "id_imprumut": 2,
+    "id_student": 2,
+    "titlu_carte": "Baze de Date Relationale",
+    "data_imprumut": "2026-02-01T00:00:00Z",
+    "data_retur": null,
+    "_comentariu": "imprumut activ, in termen - fara anomalie"
+  },
+  {
+    "id_imprumut": 3,
+    "id_student": 3,
+    "titlu_carte": "Structuri de Date Avansate",
+    "data_imprumut": "2026-03-10T00:00:00Z",
+    "data_retur": null,
+    "_comentariu": "CAZ 1 - studentul 3 e Exmatriculat, imprumutul e inca nereturnat"
+  },
+  {
+    "id_imprumut": 4,
+    "id_student": 13,
+    "titlu_carte": "Inteligenta Artificiala Moderna",
+    "data_imprumut": null,
+    "data_retur": "2026-04-15T00:00:00Z",
+    "_comentariu": "CAZ 7 - exista o returnare (data_retur completata) dar data_imprumut lipseste, adica nu exista un imprumut sursa corespunzator in evidenta"
+  },
+  {
+    "id_imprumut": 5,
+    "id_student": 999,
+    "titlu_carte": "Retele de Calculatoare",
+    "data_imprumut": "2026-04-01T00:00:00Z",
+    "data_retur": null,
+    "_comentariu": "CAZ 9 - id_student = 999 nu exista in colectia studenti; imprumutul a fost facut de cineva care nu e student inregistrat"
+  }
+]

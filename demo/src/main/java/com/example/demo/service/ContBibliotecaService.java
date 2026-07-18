@@ -38,11 +38,11 @@ public class ContBibliotecaService {
         contBibliotecaRepository.deleteAll();
     }
 
-    public Optional<ContBiblioteca> findByStudentId(String studentId) {
-        return contBibliotecaRepository.findByStudentId(studentId);
+    public Optional<ContBiblioteca> findByIdStudent(Integer idStudent) {
+        return contBibliotecaRepository.findByIdStudent(idStudent);
     }
 
-    public List<ContBiblioteca> findByStatus(ContBiblioteca.StatusCont status) {
-        return contBibliotecaRepository.findByStatus(status);
+    public List<ContBiblioteca> findByStatusCont(String statusCont) {
+        return contBibliotecaRepository.findByStatusCont(statusCont);
     }
 }

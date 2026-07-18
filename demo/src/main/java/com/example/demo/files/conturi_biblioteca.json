@@ -1,0 +1,19 @@
+[
+  { "id_student": 1, "status_cont": "Activ" },
+  { "id_student": 2, "status_cont": "Activ" },
+  { "id_student": 3, "status_cont": "Activ" },
+  { "id_student": 4, "status_cont": "Inactiv" },
+  { "id_student": 5, "status_cont": "Activ" },
+  {
+    "id_student": 6,
+    "status_cont": "Activ",
+    "_comentariu": "CAZ 4 - studentul 6 e Retras in colectia studenti, dar contul de biblioteca e inca Activ"
+  },
+  { "id_student": 7, "status_cont": "Activ" },
+  { "id_student": 8, "status_cont": "Activ" },
+  { "id_student": 9, "status_cont": "Activ" },
+  { "id_student": 10, "status_cont": "Activ" },
+  { "id_student": 11, "status_cont": "Activ" },
+  { "id_student": 12, "status_cont": "Activ" },
+  { "id_student": 13, "status_cont": "Activ" }
+]

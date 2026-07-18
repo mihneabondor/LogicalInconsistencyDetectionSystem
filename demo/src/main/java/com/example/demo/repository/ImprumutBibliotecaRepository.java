@@ -9,9 +9,11 @@ import java.util.List;
 @Repository
 public interface ImprumutBibliotecaRepository extends MongoRepository<ImprumutBiblioteca, String> {
 
-    List<ImprumutBiblioteca> findByStudentId(String studentId);
+    List<ImprumutBiblioteca> findByIdStudent(Integer idStudent);
 
-    List<ImprumutBiblioteca> findByDataReturnareIsNull();
+    List<ImprumutBiblioteca> findByDataReturIsNull();
 
-    List<ImprumutBiblioteca> findByStudentIdAndDataReturnareIsNull(String studentId);
+    List<ImprumutBiblioteca> findByIdStudentAndDataReturIsNull(Integer idStudent);
+
+    List<ImprumutBiblioteca> findByDataImprumutIsNullAndDataReturIsNotNull();
 }

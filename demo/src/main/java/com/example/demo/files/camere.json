@@ -1,0 +1,10 @@
+[
+  { "id_camera": 1, "numar_camera": "101", "capacitate": 2 },
+  { "id_camera": 2, "numar_camera": "102", "capacitate": 2 },
+  {
+    "id_camera": 3,
+    "numar_camera": "214",
+    "capacitate": 2,
+    "_comentariu": "CAZ 5 - camera cu capacitate 2, dar in Cazari apar 3 studenti alocati"
+  }
+]

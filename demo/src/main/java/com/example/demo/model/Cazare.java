@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Data
 @NoArgsConstructor
@@ -15,16 +16,17 @@ public class Cazare {
     @Id
     private String id;
 
-    private String studentId;
+    @Field("id_cazare")
+    private Integer idCazare;
 
-    private String cameraId;
+    @Field("id_student")
+    private Integer idStudent;
+
+    @Field("id_camera")
+    private Integer idCamera;
 
     private Double discount;
 
-    private StatusCazare status;
-
-    public enum StatusCazare {
-        ACTIV,
-        INCHEIAT
-    }
+    @Field("status_cazare")
+    private String statusCazare;
 }

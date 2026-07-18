@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Data
 @NoArgsConstructor
@@ -15,12 +16,9 @@ public class ContBiblioteca {
     @Id
     private String id;
 
-    private String studentId;
+    @Field("id_student")
+    private Integer idStudent;
 
-    private StatusCont status;
-
-    public enum StatusCont {
-        ACTIV,
-        INACTIV
-    }
+    @Field("status_cont")
+    private String statusCont;
 }

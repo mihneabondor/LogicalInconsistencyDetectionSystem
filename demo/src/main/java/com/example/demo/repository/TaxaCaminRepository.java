@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface TaxaCaminRepository extends MongoRepository<TaxaCamin, String> {
 
-    List<TaxaCamin> findByStudentId(String studentId);
+    List<TaxaCamin> findByIdStudent(Integer idStudent);
 
     List<TaxaCamin> findBySumaRestantaGreaterThan(Double suma);
 }

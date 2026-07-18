@@ -1,0 +1,9 @@
+[
+  { "id_taxa": 1, "id_student": 1, "suma_restanta": 0 },
+  {
+    "id_taxa": 2,
+    "id_student": 4,
+    "suma_restanta": 450,
+    "_comentariu": "CAZ 2 - studenta 4 e Absolventa, dar mai are 450 RON restanta la camin"
+  }
+]

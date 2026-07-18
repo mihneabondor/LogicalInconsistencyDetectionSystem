@@ -38,11 +38,15 @@ public class CerereCazareService {
         cerereCazareRepository.deleteAll();
     }
 
-    public List<CerereCazare> findByStudentId(String studentId) {
-        return cerereCazareRepository.findByStudentId(studentId);
+    public List<CerereCazare> findByIdStudent(Integer idStudent) {
+        return cerereCazareRepository.findByIdStudent(idStudent);
     }
 
-    public List<CerereCazare> findByStatus(CerereCazare.StatusCerere status) {
-        return cerereCazareRepository.findByStatus(status);
+    public List<CerereCazare> findByStatusCerere(String statusCerere) {
+        return cerereCazareRepository.findByStatusCerere(statusCerere);
+    }
+
+    public List<CerereCazare> findApprovedByIdStudent(Integer idStudent) {
+        return cerereCazareRepository.findByIdStudentAndStatusCerere(idStudent, "Aprobata");
     }
 }
