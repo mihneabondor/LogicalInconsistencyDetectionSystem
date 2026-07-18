@@ -21,6 +21,11 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    // OWL API for ontology manipulation
+    implementation 'net.sourceforge.owlapi:owlapi-distribution:5.5.0'
+    // HermiT reasoner for inconsistency detection
+    implementation 'net.sourceforge.owlapi:org.semanticweb.hermit:1.4.5.519'
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.projectlombok:lombok'
