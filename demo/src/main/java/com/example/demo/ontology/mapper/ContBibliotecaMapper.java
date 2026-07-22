@@ -2,13 +2,11 @@ package com.example.demo.ontology.mapper;
 
 import com.example.demo.model.ContBiblioteca;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ContBibliotecaMapper implements OWLIndividualMapper<ContBiblioteca> {
@@ -50,9 +48,6 @@ public class ContBibliotecaMapper implements OWLIndividualMapper<ContBiblioteca>
                         areCont, studentInd, individual));
             }
         }
-
-        log.debug("ContBiblioteca mapat: id={}, student={}, status={}",
-                contId, cont.getIdStudent(), cont.getStatusCont());
 
         return individual;
     }

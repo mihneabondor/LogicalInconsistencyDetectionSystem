@@ -2,7 +2,6 @@ package com.example.demo.ontology.mapper;
 
 import com.example.demo.model.Student;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
@@ -11,7 +10,6 @@ import java.util.Map;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class StudentMapper implements OWLIndividualMapper<Student> {
@@ -42,9 +40,6 @@ public class StudentMapper implements OWLIndividualMapper<Student> {
 
         studentCache.put(student.getIdStudent(), individual);
 
-        log.debug("Student mapat: {} (id={}, status={})",
-                student.getNume(), student.getIdStudent(), student.getStatusAcademic());
-
         return individual;
     }
 
@@ -70,10 +65,7 @@ public class StudentMapper implements OWLIndividualMapper<Student> {
             case "absolvent" -> CLASS_STUDENT_ABSOLVENT;
             case "retras" -> CLASS_STUDENT_RETRAS;
             case "suspendat" -> CLASS_STUDENT_SUSPENDAT;
-            default -> {
-                log.warn("Status academic necunoscut: {}", status);
-                yield null;
-            }
+            default -> null;
         };
     }
 

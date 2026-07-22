@@ -1,13 +1,11 @@
 package com.example.demo.ontology.schema;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class InconsistencyClassDefinitions {
@@ -20,9 +18,6 @@ public class InconsistencyClassDefinitions {
         addCazatFaraCerereDefinition(ontology, manager);
         addContActivStudentRetrasDefinition(ontology, manager);
         addBursaPerformantaMedieMicaDefinition(ontology, manager);
-
-        log.info("Definițiile de inconsistență adăugate pentru 5 cazuri (axiome OWL)");
-        log.info("Restul cazurilor (5,6,7,8,9) vor fi detectate prin mappere");
     }
 
     private void addExmatriculatCuImprumutDefinition(OWLOntology ontology, OWLOntologyManager manager) {
@@ -47,7 +42,6 @@ public class InconsistencyClassDefinitions {
         OWLEquivalentClassesAxiom axiom = dataFactory.getOWLEquivalentClassesAxiom(inconsistencyClass, definition);
         manager.addAxiom(ontology, axiom);
 
-        log.debug("CAZ 1: Definiție adăugată - Exmatriculat cu împrumut nereturnat");
     }
 
     private void addAbsolventCuRestantaDefinition(OWLOntology ontology, OWLOntologyManager manager) {
@@ -71,8 +65,6 @@ public class InconsistencyClassDefinitions {
 
         OWLEquivalentClassesAxiom axiom = dataFactory.getOWLEquivalentClassesAxiom(inconsistencyClass, definition);
         manager.addAxiom(ontology, axiom);
-
-        log.debug("CAZ 2: Definiție adăugată - Absolvent cu restanță cămin");
     }
 
     private void addCazatFaraCerereDefinition(OWLOntology ontology, OWLOntologyManager manager) {
@@ -97,8 +89,6 @@ public class InconsistencyClassDefinitions {
 
         OWLDeclarationAxiom propDecl = dataFactory.getOWLDeclarationAxiom(areCerereAprobata);
         manager.addAxiom(ontology, propDecl);
-
-        log.debug("CAZ 3: Definiție adăugată - Cazat fără cerere aprobată");
     }
 
     private void addContActivStudentRetrasDefinition(OWLOntology ontology, OWLOntologyManager manager) {
@@ -115,8 +105,6 @@ public class InconsistencyClassDefinitions {
 
         OWLEquivalentClassesAxiom axiom = dataFactory.getOWLEquivalentClassesAxiom(inconsistencyClass, definition);
         manager.addAxiom(ontology, axiom);
-
-        log.debug("CAZ 4: Definiție adăugată - Cont activ pentru student retras");
     }
 
     private void addBursaPerformantaMedieMicaDefinition(OWLOntology ontology, OWLOntologyManager manager) {
@@ -142,7 +130,5 @@ public class InconsistencyClassDefinitions {
 
         OWLDeclarationAxiom propDecl = dataFactory.getOWLDeclarationAxiom(areMedieSub7);
         manager.addAxiom(ontology, propDecl);
-
-        log.debug("CAZ 10: Definiție adăugată - Bursă performanță cu medie mică");
     }
 }

@@ -2,7 +2,6 @@ package com.example.demo.ontology.mapper;
 
 import com.example.demo.model.ImprumutBiblioteca;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +13,6 @@ import java.util.Map;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ImprumutMapper implements OWLIndividualMapper<ImprumutBiblioteca> {
@@ -51,9 +49,6 @@ public class ImprumutMapper implements OWLIndividualMapper<ImprumutBiblioteca> {
         detectInconsistencies(imprumut);
 
         imprumutCache.put(imprumut.getIdImprumut(), individual);
-
-        log.debug("Imprumut mapat: id={}, student={}, carte={}",
-                imprumut.getIdImprumut(), imprumut.getIdStudent(), imprumut.getTitluCarte());
 
         return individual;
     }
@@ -126,7 +121,6 @@ public class ImprumutMapper implements OWLIndividualMapper<ImprumutBiblioteca> {
                     imprumut.getTitluCarte()
             );
             detectedInconsistencies.add(message);
-            log.warn(message);
         }
 
         if (imprumut.getIdStudent() != null && !studentMapper.studentExists(imprumut.getIdStudent())) {
@@ -137,7 +131,6 @@ public class ImprumutMapper implements OWLIndividualMapper<ImprumutBiblioteca> {
                     imprumut.getTitluCarte()
             );
             detectedInconsistencies.add(message);
-            log.warn(message);
         }
     }
 

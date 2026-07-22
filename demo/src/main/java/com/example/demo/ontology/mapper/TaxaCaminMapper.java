@@ -2,13 +2,11 @@ package com.example.demo.ontology.mapper;
 
 import com.example.demo.model.TaxaCamin;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class TaxaCaminMapper implements OWLIndividualMapper<TaxaCamin> {
@@ -50,9 +48,6 @@ public class TaxaCaminMapper implements OWLIndividualMapper<TaxaCamin> {
                         areTaxa, studentInd, individual));
             }
         }
-
-        log.debug("TaxaCamin mapată: id={}, student={}, restanță={}",
-                taxa.getIdTaxa(), taxa.getIdStudent(), areRestanta);
 
         return individual;
     }

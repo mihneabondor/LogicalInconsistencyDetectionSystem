@@ -9,7 +9,6 @@ import com.example.demo.repository.BursaRepository;
 import com.example.demo.repository.CazareRepository;
 import com.example.demo.repository.StudentAuditRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 import org.semanticweb.owlapi.model.OWLOntologyManager;
@@ -17,7 +16,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class InconsistencyTestService {
@@ -72,7 +70,7 @@ public class InconsistencyTestService {
 
     private Map<String, Object> testCaz5CameraSupraocupata(OWLOntology ontology) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("description", "Camera supraocupata - ocupanti mai multi decat capacitate");
+        result.put("description", "O camera este supraocupata!");
 
         List<Camera> camere = cameraService.findAll();
         List<Map<String, Object>> inconsistencies = new ArrayList<>();
@@ -99,8 +97,6 @@ public class InconsistencyTestService {
         result.put("detected", !inconsistencies.isEmpty());
         result.put("count", inconsistencies.size());
         result.put("details", inconsistencies);
-
-        result.put("mapper_detected", cameraMapper.detectMapperLevelInconsistencies());
 
         return result;
     }
@@ -163,17 +159,12 @@ public class InconsistencyTestService {
         result.put("details", inconsistencies);
 
         List<String> mapperInconsistencies = imprumutMapper.detectMapperLevelInconsistencies();
-        List<String> caz9FromMapper = mapperInconsistencies.stream()
-                .filter(s -> s.contains("CAZ 9"))
-                .toList();
-        result.put("mapper_detected", caz9FromMapper);
-
         return result;
     }
 
     private Map<String, Object> testCaz6An2FaraIstoricAn1() {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("description", "An 2+ fara istoric an 1 - student in anul 2 sau mai mare fara inregistrare pentru anul 1");
+        result.put("description", "Exista un student in anul 2 sau mai mare fara inregistrare pentru anul 1");
 
         List<Student> students = studentService.findAll();
         List<Map<String, Object>> inconsistencies = new ArrayList<>();
@@ -203,7 +194,7 @@ public class InconsistencyTestService {
 
     private Map<String, Object> testCaz8BursaSocialaFaraDiscount() {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("description", "Bursa sociala fara discount camin - student cu bursa sociala dar fara reducere la cazare");
+        result.put("description", "Exista student cu bursa sociala dar fara reducere la cazare");
 
         List<Bursa> burseSociale = bursaRepository.findByTipBursa("Sociala");
         List<Map<String, Object>> inconsistencies = new ArrayList<>();

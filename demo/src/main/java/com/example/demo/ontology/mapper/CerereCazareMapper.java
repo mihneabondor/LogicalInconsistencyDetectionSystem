@@ -2,13 +2,11 @@ package com.example.demo.ontology.mapper;
 
 import com.example.demo.model.CerereCazare;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class CerereCazareMapper implements OWLIndividualMapper<CerereCazare> {
@@ -46,9 +44,6 @@ public class CerereCazareMapper implements OWLIndividualMapper<CerereCazare> {
                         areCerere, studentInd, individual));
             }
         }
-
-        log.debug("CerereCazare mapată: id={}, student={}, status={}",
-                cerere.getIdCerere(), cerere.getIdStudent(), cerere.getStatusCerere());
 
         return individual;
     }

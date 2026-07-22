@@ -2,13 +2,11 @@ package com.example.demo.ontology.schema;
 
 import com.example.demo.ontology.core.OntologyConstants;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class UniversityOntologyBuilder {
@@ -28,7 +26,6 @@ public class UniversityOntologyBuilder {
         declareObjectProperties(ontology);
         declareDataProperties(ontology);
 
-        log.info("Ontologia universitară creată cu succes. IRI: {}", ONTOLOGY_IRI);
         return ontology;
     }
 
@@ -42,8 +39,6 @@ public class UniversityOntologyBuilder {
         declareClass(ontology, CLASS_TAXA_CAMIN);
         declareClass(ontology, CLASS_BURSA);
         declareClass(ontology, CLASS_STUDENT_AUDIT);
-
-        log.debug("Clase principale declarate: Student, Imprumut, ContBiblioteca, Camera, Cazare, CerereCazare, TaxaCamin, Bursa, StudentAudit");
     }
 
     private void declareStudentStatusSubclasses(OWLOntology ontology) {
@@ -64,8 +59,6 @@ public class UniversityOntologyBuilder {
         };
         OWLDisjointClassesAxiom disjointAxiom = dataFactory.getOWLDisjointClassesAxiom(statusClasses);
         ontologyManager.addAxiom(ontology, disjointAxiom);
-
-        log.debug("Subclase status student declarate și disjuncte: Activ, Exmatriculat, Absolvent, Retras, Suspendat");
     }
 
     private void declareContStatusSubclasses(OWLOntology ontology) {
@@ -82,8 +75,6 @@ public class UniversityOntologyBuilder {
         };
         OWLDisjointClassesAxiom disjointAxiom = dataFactory.getOWLDisjointClassesAxiom(statusClasses);
         ontologyManager.addAxiom(ontology, disjointAxiom);
-
-        log.debug("Subclase status cont declarate și disjuncte: Activ, Inactiv, Suspendat");
     }
 
     private void declareBursaTypeSubclasses(OWLOntology ontology) {
@@ -100,8 +91,6 @@ public class UniversityOntologyBuilder {
         };
         OWLDisjointClassesAxiom disjointAxiom = dataFactory.getOWLDisjointClassesAxiom(typeClasses);
         ontologyManager.addAxiom(ontology, disjointAxiom);
-
-        log.debug("Subclase tip bursă declarate și disjuncte: Sociala, Performanta, Merit");
     }
 
     private void declareCerereStatusSubclasses(OWLOntology ontology) {
@@ -118,8 +107,6 @@ public class UniversityOntologyBuilder {
         };
         OWLDisjointClassesAxiom disjointAxiom = dataFactory.getOWLDisjointClassesAxiom(statusClasses);
         ontologyManager.addAxiom(ontology, disjointAxiom);
-
-        log.debug("Subclase status cerere declarate și disjuncte: Aprobata, Respinsa, InAsteptare");
     }
 
     private void declareInconsistencyClasses(OWLOntology ontology) {
@@ -133,8 +120,6 @@ public class UniversityOntologyBuilder {
         declareClass(ontology, CLASS_INCONSISTENTA_BURSA_SOCIALA_FARA_DISCOUNT);
         declareClass(ontology, CLASS_INCONSISTENTA_IMPRUMUT_NON_STUDENT);
         declareClass(ontology, CLASS_INCONSISTENTA_BURSA_PERFORMANTA_MEDIE_MICA);
-
-        log.debug("Clase de inconsistență declarate: 10 tipuri");
     }
 
     private void declareObjectProperties(OWLOntology ontology) {
@@ -154,8 +139,6 @@ public class UniversityOntologyBuilder {
         declareInverseProperty(ontology, PROP_CONT_AL, PROP_ARE_CONT_BIBLIOTECA);
         declareInverseProperty(ontology, PROP_CAZARE_A, PROP_ARE_CAZARE);
         declareInverseProperty(ontology, PROP_CERERE_DE_LA, PROP_ARE_CERERE_CAZARE);
-
-        log.debug("Proprietăți obiect declarate cu domain/range");
     }
 
     private void declareDataProperties(OWLOntology ontology) {
@@ -204,8 +187,6 @@ public class UniversityOntologyBuilder {
 
         declareDataProperty(ontology, DATA_ID_AUDIT, CLASS_STUDENT_AUDIT);
         declareDataProperty(ontology, DATA_AN_ACADEMIC, CLASS_STUDENT_AUDIT);
-
-        log.debug("Proprietăți de date declarate");
     }
 
     private void declareClass(OWLOntology ontology, IRI classIRI) {

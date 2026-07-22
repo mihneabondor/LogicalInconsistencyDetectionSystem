@@ -4,7 +4,6 @@ import com.example.demo.model.Camera;
 import com.example.demo.model.Cazare;
 import com.example.demo.repository.CazareRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.model.*;
 import org.springframework.stereotype.Component;
 
@@ -15,7 +14,6 @@ import java.util.Map;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class CameraMapper implements OWLIndividualMapper<Camera> {
@@ -53,9 +51,6 @@ public class CameraMapper implements OWLIndividualMapper<Camera> {
         detectSupraocupare(camera, ocupantiActuali, individual, ontology, manager);
 
         cameraCache.put(camera.getIdCamera(), individual);
-
-        log.debug("Camera mapată: id={}, numar={}, capacitate={}, ocupanți={}",
-                camera.getIdCamera(), camera.getNumarCamera(), camera.getCapacitate(), ocupantiActuali);
 
         return individual;
     }
@@ -107,7 +102,6 @@ public class CameraMapper implements OWLIndividualMapper<Camera> {
                     studentiAfectati
             );
             detectedInconsistencies.add(message);
-            log.warn(message);
 
             OWLClass inconsistencyClass = dataFactory.getOWLClass(CLASS_INCONSISTENTA_CAMERA_SUPRAOCUPATA);
             OWLClassAssertionAxiom inconsistencyAssertion = dataFactory.getOWLClassAssertionAxiom(

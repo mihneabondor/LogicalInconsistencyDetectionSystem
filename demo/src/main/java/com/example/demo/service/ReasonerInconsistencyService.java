@@ -6,7 +6,6 @@ import com.example.demo.ontology.schema.InconsistencyClassDefinitions;
 import com.example.demo.ontology.schema.UniversityOntologyBuilder;
 import com.example.demo.repository.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.HermiT.ReasonerFactory;
 import org.semanticweb.owlapi.model.*;
 import org.semanticweb.owlapi.reasoner.OWLReasoner;
@@ -18,7 +17,6 @@ import java.util.stream.Collectors;
 
 import static com.example.demo.ontology.core.OntologyConstants.*;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ReasonerInconsistencyService {
@@ -47,54 +45,39 @@ public class ReasonerInconsistencyService {
     public Map<String, Object> detectWithReasoner() {
         Map<String, Object> results = new LinkedHashMap<>();
         results.put("timestamp", new Date().toString());
-        results.put("method", "HermiT Reasoner");
 
         OWLOntology ontology = null;
         OWLReasoner reasoner = null;
 
         try {
-            log.info("Construire ontologie...");
             ontology = ontologyBuilder.buildOntology();
-
-            log.info("Adăugare axiome de inconsistență...");
             inconsistencyDefinitions.addAllDefinitions(ontology, ontologyManager);
-
-            log.info("Mapare entități din MongoDB...");
             mapAllEntities(ontology);
-
-            log.info("Creare HermiT Reasoner...");
             OWLReasonerFactory reasonerFactory = new ReasonerFactory();
             reasoner = reasonerFactory.createReasoner(ontology);
 
-            boolean isConsistent = reasoner.isConsistent();
-            results.put("ontology_consistent", isConsistent);
-            log.info("Ontologie consistentă: {}", isConsistent);
-
             results.put("CAZ_1", detectInconsistency(reasoner,
                     CLASS_INCONSISTENTA_EXMATRICULAT_CU_IMPRUMUT,
-                    "Exmatriculat cu imprumut nereturnat"));
+                    "Exista student(i) cu imprumuturi nereturnate!"));
 
             results.put("CAZ_2", detectInconsistency(reasoner,
                     CLASS_INCONSISTENTA_ABSOLVENT_CU_RESTANTA,
-                    "Absolvent cu restanta camin"));
+                    "Exista student(i) absolventi cu taxe neplatite la camin!"));
 
             results.put("CAZ_3", detectInconsistency(reasoner,
                     CLASS_INCONSISTENTA_CAZAT_FARA_CERERE,
-                    "Cazat fara cerere aprobata"));
+                    "Exista student(i) cazati fara cereri de cazare aprobate!"));
 
             results.put("CAZ_4", detectInconsistency(reasoner,
                     CLASS_INCONSISTENTA_CONT_ACTIV_STUDENT_RETRAS,
-                    "Cont biblioteca activ pentru student retras"));
+                    "Exista un cont de biblioteca activ pentru un student retras!"));
 
             results.put("CAZ_10", detectInconsistency(reasoner,
                     CLASS_INCONSISTENTA_BURSA_PERFORMANTA_MEDIE_MICA,
-                    "Bursa performanta cu medie sub 7"));
-
-            log.info("Detectare completă!");
+                    "Nu se poate acorda bursa de performanta cuiva cu media sub 7!"));
 
         } catch (OWLOntologyCreationException e) {
-            log.error("Eroare la crearea ontologiei: {}", e.getMessage());
-            results.put("error", "Eroare la crearea ontologiei: " + e.getMessage());
+            results.put("error", "Eroare la " + e.getMessage());
         } finally {
             if (reasoner != null) {
                 reasoner.dispose();
@@ -115,7 +98,6 @@ public class ReasonerInconsistencyService {
         for (Student student : students) {
             studentMapper.mapToIndividual(student, ontology, ontologyManager);
         }
-        log.debug("Mapați {} studenți", students.size());
 
         List<CerereCazare> toateCererile = cerereCazareRepository.findAll();
         Set<Integer> studentiCuCerereAprobata = toateCererile.stream()
@@ -132,43 +114,36 @@ public class ReasonerInconsistencyService {
                         prop, studentInd, dataFactory.getOWLLiteral(areCerereAprobata)));
             }
         }
-        log.debug("Setat areCerereAprobata pentru {} studenți", students.size());
 
         List<ImprumutBiblioteca> imprumuturi = imprumutRepository.findAll();
         for (ImprumutBiblioteca imprumut : imprumuturi) {
             imprumutMapper.mapToIndividual(imprumut, ontology, ontologyManager);
         }
-        log.debug("Mapate {} împrumuturi", imprumuturi.size());
 
         List<ContBiblioteca> conturi = contBibliotecaRepository.findAll();
         for (ContBiblioteca cont : conturi) {
             contBibliotecaMapper.mapToIndividual(cont, ontology, ontologyManager);
         }
-        log.debug("Mapate {} conturi bibliotecă", conturi.size());
 
         List<TaxaCamin> taxe = taxaCaminRepository.findAll();
         for (TaxaCamin taxa : taxe) {
             taxaCaminMapper.mapToIndividual(taxa, ontology, ontologyManager);
         }
-        log.debug("Mapate {} taxe cămin", taxe.size());
 
         List<Cazare> cazari = cazareRepository.findAll();
         for (Cazare cazare : cazari) {
             cazareMapper.mapToIndividual(cazare, ontology, ontologyManager);
         }
-        log.debug("Mapate {} cazări", cazari.size());
 
         List<CerereCazare> cereri = cerereCazareRepository.findAll();
         for (CerereCazare cerere : cereri) {
             cerereCazareMapper.mapToIndividual(cerere, ontology, ontologyManager);
         }
-        log.debug("Mapate {} cereri cazare", cereri.size());
 
         List<Bursa> burse = bursaRepository.findAll();
         for (Bursa bursa : burse) {
             bursaMapper.mapToIndividual(bursa, ontology, ontologyManager);
         }
-        log.debug("Mapate {} burse", burse.size());
     }
 
     private Map<String, Object> detectInconsistency(OWLReasoner reasoner, IRI classIRI, String description) {
@@ -181,7 +156,6 @@ public class ReasonerInconsistencyService {
             Set<OWLNamedIndividual> instances = reasoner.getInstances(inconsistencyClass, false)
                     .getFlattened();
 
-            result.put("detected", !instances.isEmpty());
             result.put("count", instances.size());
 
             List<String> individuals = instances.stream()
@@ -205,11 +179,7 @@ public class ReasonerInconsistencyService {
                 result.put("student_ids", studentIds);
             }
 
-            log.info("{}: {} instanțe detectate - {}",
-                    classIRI.getShortForm(), instances.size(), individuals);
-
         } catch (Exception e) {
-            log.error("Eroare la detectarea {}: {}", classIRI.getShortForm(), e.getMessage());
             result.put("error", e.getMessage());
             result.put("detected", false);
             result.put("count", 0);
